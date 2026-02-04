@@ -14,11 +14,6 @@ class Board(TenantScoped, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     name: str
     slug: str = Field(index=True)
-    gateway_url: str | None = Field(default=None)
-    gateway_token: str | None = Field(default=None)
-    gateway_main_session_key: str | None = Field(default=None)
-    gateway_workspace_root: str | None = Field(default=None)
-    identity_template: str | None = Field(default=None)
-    soul_template: str | None = Field(default=None)
+    gateway_id: UUID | None = Field(default=None, foreign_key="gateways.id", index=True)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)

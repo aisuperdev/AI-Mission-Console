@@ -9,11 +9,14 @@
  * Serialized marketplace skill catalog record.
  */
 export interface MarketplaceSkillRead {
+  category?: string | null;
   created_at: string;
   description?: string | null;
   id: string;
   name: string;
   organization_id: string;
+  risk?: string | null;
+  source?: string | null;
   source_url: string;
   updated_at: string;
 }
